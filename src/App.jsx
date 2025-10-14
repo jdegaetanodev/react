@@ -1,26 +1,31 @@
-import React from 'react';
-//import Saludo from './Saludo.jsx';
-
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
-import Nav from './components/Nav';
-import Main from './components/Main';
-import Gallery from './components/Gallery';
-import Footer from './components/Footer';
 
+import Home from './components/Home';
+import Ofertas from './components/Ofertas';
+import Hombres from './components/Hombres';
+import Mujeres from './components/Mujeres';
+import Joyeria from './components/Joyeria';
 
-function App()
-{
-    return (
-        
-        <div>
-            <Header/>
-            <Nav/>
-            <Main/>
-            <Gallery/>
-            <Footer/>
-        </div>
+import Login from './components/Login'; 
+import Footer from './components/Footer'
 
-    );
+function App() {
+
+  return (
+     <Router>
+      <Header />
+      <Routes>
+        <Route path="/admin" element={<Login />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/ofertas" element={<Ofertas />} />
+        <Route path="/Hombres" element={<Hombres />} />
+        <Route path="/Mujeres" element={<Mujeres />} />
+        <Route path="/Joyeria" element={<Joyeria />} />
+      </Routes>
+      <Footer/>
+    </Router>
+  )
 }
 
 export default App
